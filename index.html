@@ -662,7 +662,34 @@
                 `${hours}:${minutes}`;
         }
 
-        setDateTime();
+        async function syncServerTime() {
+            try {
+                const response = await fetch("/api/server-time", {
+                    cache: "no-store"
+                });
+
+                if (!response.ok) {
+                    throw new Error("تعذر الوصول إلى السيرفر");
+                }
+
+                const serverTime = await response.json();
+                if (!Number.isFinite(serverTime.timestamp)) {
+                    throw new Error("وقت السيرفر غير صالح");
+                }
+
+                serverTimestamp = serverTime.timestamp;
+                serverSyncPerformance = performance.now();
+                setDateTime();
+            } catch (error) {
+                serverTimestamp = null;
+                serverSyncPerformance = null;
+                setDateTime();
+            }
+        }
+
+        syncServerTime();
+        setInterval(setDateTime, 1000);
+        setInterval(syncServerTime, 60000);
     </script>
 </body>
 
