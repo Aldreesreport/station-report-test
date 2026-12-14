@@ -434,6 +434,69 @@
                 display: none !important
             }
         }
+
+        .maintenance-block {
+            margin: 12px 0;
+            padding: 14px;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+        }
+        .maintenance-title {
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+        .maintenance-status {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+        .maintenance-status label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 9px 14px;
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            background: #f8fbfd;
+        }
+        .maintenance-count {
+            display: block;
+            font-weight: 700;
+            margin: 10px 0 7px;
+        }
+        .maintenance-count-input, .maintenance-entry input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            font: inherit;
+            color: var(--text);
+            background: #fff;
+        }
+        .maintenance-entries {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        .maintenance-entry {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            padding: 10px;
+            background: #f8fbfd;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+        }
+        .maintenance-entry label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
     </style>
 </head>
 
@@ -531,25 +594,18 @@
                 ["رؤية المحطة من الخارج جيدة أو محجوبة الرؤية", "واضحة", "غير واضحة"],
                 ["التأكد من سلامة وعمل لوحات الأسعار (التوتم)", "تم", "لم يتم"],
                 ["التأكد من سلامة لوحات الدخول والخروج", "تم", "لم يتم"],
-                ["التأكد من أرضيات المحطة بشكل كامل من المدخل إلى المخرج", "تم", "لم يتم"],
-                ["التأكد من تخطيط الأرضيات بشكل كامل مع موقف الناقلة", "تم", "لم يتم"],
-                ["التأكد من سلامة ونظافة أرصفة المحطة", "تم", "لم يتم"],
+                ["التأكد من أرضيات المحطة بشكل كامل من المدخل إلى المخرج مع التأكد من تخطيط الأرضيات بشكل كامل مع موقف الناقلة", "تم", "لم يتم"],
+                
                 ["التأكد من سلامة ونظافة المظلة", "تم", "لم يتم"],
                 ["التأكد من تواجد العدد الكافي من العمال", "تم", "لم يتم"],
                 ["التأكد من المظهر العام للعمال والتأكد من حسن المظهر", "تم", "لم يتم"],
-                ["التأكد من سلامة ونظافة الطرمبات وعملها بشكل جيد", "تم", "لم يتم"],
-                ["التأكد من سلامة مسدسات التعبئة وأغطيتها ونظافتها", "تم", "لم يتم"],
+                ["التأكد من سلامة ونظافة الطرمبات معا المسدسات وعملها بشكل جيد", "تم", "لم يتم"],
                 ["التأكد من سلامة وعمل أجهزة قارئ واعي", "تم", "لم يتم"],
-                ["التأكد من سلامة ونظافة أرضية منطقة التعبئة", "تم", "لم يتم"],
-                ["التأكد من سلامة ونظافة جزر الطرمبات والمصدات", "تم", "لم يتم"],
-                ["التأكد من سلامة ونظافة كلادينج أعمدة المظلة", "تم", "لم يتم"],
                 ["التأكد من وجود وسلامة اللوح الإرشادية ولوح الطوارئ", "تم", "لم يتم"],
                 ["التأكد من سلامة أجهزة نقاط البيع (أجهزة مدى)", "تم", "لم يتم"],
                 ["التأكد من طابعات الفواتير", "تم", "لم يتم"],
                 ["التأكد من سلامة ونظافة طاولات العرض والكراسي والكراسي الإضافية", "تم", "لم يتم"],
-                ["التأكد من وجود بخاخات معروضة بشكل واضح", "تم", "لم يتم"],
                 ["التأكد من وجود طفايات الحريق بشكل كافي والتأكد من صلاحيتها وسهولة الوصول", "تم", "لم يتم"],
-                ["التأكد من سلامة ونظافة براميل النفايات مع وجود أكياس", "تم", "لم يتم"],
                 ["التأكد من سلامة جوال المحطة", "تم", "لم يتم"],
                 ["التأكد من سلامة ونظافة دورة المياه والتأكد من عمل الإنارة كاملة", "تم", "لم يتم"],
                 ["التأكد من سلامة ونظافة المسجد والتأكد من عمل الإنارة بشكل كامل والمكيفات", "تم", "لم يتم"],
@@ -576,12 +632,9 @@
 
             ["المكتب والسكن والمرافق", [
                 ["التأكد من سلامة ونظافة مكتب المحطة بشكل كامل", "تم", "لم يتم"],
-                ["التأكد من سلامة ونظافة محتويات مكتب المحطة (المودم، صندوق واعي، إلخ...)", "تم", "لم يتم"],
                 ["التأكد من وجود صندوق الإسعافات الأولية معلق والتأكد من محتوياته", "تم", "لم يتم"],
                 ["التأكد من وجود وسلامة (spill kit)", "تم", "لم يتم"],
                 ["التأكد من سلامة ونظافة سكن المحطة مع دورة مياه السكن والمطبخ مع الإنارة", "تم", "لم يتم"],
-                ["التأكد من سلامة ونظافة غرف العمال وسلامة الأدوات (مكيفات، أسرة، بطانيات، مخدات، شراشف)", "تم", "لم يتم"],
-                ["التأكد من فرش غرفة العمال أن يكون فرش مشمع", "تم", "لم يتم"],
                 ["التأكد من طلبات العمال وتلبية احتياجهم", "تم", "لم يتم"],
                 ["التأكد من سلامة الأبواب بكل المحطة لدورات المياه والسكن", "تم", "لم يتم"],
                 ["التأكد من سلامة ونظافة الأسطح", "تم", "لم يتم"],
@@ -607,6 +660,7 @@
                 ["السجل التجاري", "موجود", "غير موجود"],
                 ["التأكد من وجود رأيك يهمنا (الباركود)", "تم", "لم يتم"],
                 ["مراجعة يومية المحطة والتأكد من عمل العمال بشكل صحيح", "تم", "لم يتم"],
+                ["تقييم المحطة في Google Maps وقراءة تعليقات العملاء", "تم", "لم يتم"],
                 ["متابعة مبيعات المحطة", "تم", "لم يتم"]
             ]]
 
@@ -623,6 +677,53 @@
   </div>`}
   ${it[0] === "متابعة مبيعات المحطة" ? "" : '<textarea class="note" placeholder="الملاحظة / الإجراء المتبع — اكتب بالتفصيل هنا..."></textarea>'}`;
                 root.appendChild(d);
+
+                // حقول طلبات الصيانة الديناميكية: تظهر بعدد الطلبات الذي يدخله المستخدم
+                if (it[0] === "التأكد من رفع طلبات الصيانة") {
+                    function addMaintenanceBlock(title, prefix) {
+                        const block = document.createElement("div");
+                        block.className = "maintenance-block";
+                        block.innerHTML = `
+                            <div class="maintenance-title">${title}</div>
+                            <div class="maintenance-status">
+                                <label><input type="radio" name="${prefix}_status" value="تم"> تم</label>
+                                <label><input type="radio" name="${prefix}_status" value="لم يتم"> لم يتم</label>
+                            </div>
+                            <label class="maintenance-count" for="${prefix}_count">عدد الطلبات</label>
+                            <input class="maintenance-count-input" id="${prefix}_count" type="number" min="0" max="100" step="1" inputmode="numeric" placeholder="اكتب عدد الطلبات">
+                            <div class="maintenance-entries" id="${prefix}_entries"></div>
+                        `;
+                        root.appendChild(block);
+
+                        const countInput = block.querySelector(`#${prefix}_count`);
+                        const entries = block.querySelector(`#${prefix}_entries`);
+                        countInput.addEventListener("input", () => {
+                            const count = Math.max(0, Math.min(100, parseInt(countInput.value, 10) || 0));
+                            countInput.value = countInput.value === "" ? "" : count;
+                            const previous = Array.from(entries.querySelectorAll(".maintenance-entry"));
+                            const saved = previous.map(row => ({
+                                ticket: row.querySelector(".ticket-number")?.value || ""
+                            }));
+                            entries.innerHTML = "";
+                            for (let index = 0; index < count; index++) {
+                                const row = document.createElement("div");
+                                row.className = "maintenance-entry";
+                                row.innerHTML = `
+                                    <div>
+                                        <label for="${prefix}_ticket_${index + 1}">رقم الطلب ${index + 1}</label>
+                                        <input class="ticket-number" id="${prefix}_ticket_${index + 1}" type="text" placeholder="رقم الطلب">
+                                    </div>
+                                `;
+                                entries.appendChild(row);
+                                row.querySelector(".ticket-number").value = saved[index]?.ticket || "";
+                            }
+                        });
+                    }
+
+                    addMaintenanceBlock("هل تم إغلاق طلبات الصيانة؟", "closed_maintenance");
+                    addMaintenanceBlock("هل تمت إعادة فتح طلبات الصيانة؟", "reopened_maintenance");
+                }
+
                 if (it[0] === "متابعة مبيعات المحطة") {
                     const sales = document.createElement("div");
                     sales.className = "sales-fuels";
